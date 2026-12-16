@@ -1,0 +1,302 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b1c;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+/* PEMBUKA */
+.intro {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #29204b, #080b1c 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: 1s;
+}
+
+.intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    text-align: center;
+    padding: 25px;
+}
+
+.heart-icon {
+    font-size: 65px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.intro h1 {
+    font-size: 38px;
+    color: #ff9ecb;
+    margin: 15px 0;
+}
+
+.intro p {
+    color: #ddd;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 13px 28px;
+    background: linear-gradient(45deg, #ff5d9e, #ff91bd);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff5d9e80;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* KONTEN UTAMA */
+.main-content {
+    display: none;
+    text-align: center;
+    padding: 40px 15px;
+    animation: appear 2s ease;
+}
+
+.main-content.show {
+    display: block;
+}
+
+.title {
+    color: #ff9ecb;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #c9c3dd;
+}
+
+/* TAMAN */
+.garden {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    height: 480px;
+    margin: 35px auto;
+    overflow: hidden;
+    border-radius: 25px;
+    background: linear-gradient(
+        to bottom,
+        #11152e,
+        #28264b 70%,
+        #172d32
+    );
+    box-shadow: 0 0 35px #a66bff25;
+}
+
+.moon {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #fff1c4;
+    box-shadow: 0 0 35px #fff1c4;
+    top: 45px;
+    right: 100px;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+/* BUNGA */
+.flower-container {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+}
+
+.flower {
+    position: relative;
+    width: 55px;
+    height: 220px;
+    transform-origin: bottom center;
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 26px;
+    width: 5px;
+    height: 135px;
+    background: linear-gradient(to right, #247c42, #5bd477);
+    border-radius: 10px;
+}
+
+.leaf {
+    position: absolute;
+    width: 35px;
+    height: 17px;
+    background: #38b85b;
+    border-radius: 100% 0 100% 0;
+}
+
+.leaf.left {
+    left: -5px;
+    bottom: 65px;
+    transform: rotate(20deg);
+}
+
+.leaf.right {
+    right: -5px;
+    bottom: 95px;
+    transform: rotate(80deg);
+}
+
+.bloom {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    top: 50px;
+    left: -5px;
+    animation: bloom 2s ease-out backwards;
+}
+
+.petal {
+    position: absolute;
+    width: 25px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--flower-color);
+    left: 20px;
+    top: 0;
+    transform-origin: 50% 100%;
+    box-shadow: 0 0 12px var(--flower-color);
+}
+
+.center {
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    background: #ffe18a;
+    border-radius: 50%;
+    top: 23px;
+    left: 23px;
+    z-index: 5;
+    box-shadow: 0 0 12px #ffe18a;
+}
+
+/* SURAT */
+.letter {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 35px 25px;
+    background: #ffffff0c;
+    border: 1px solid #ff9ecb55;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #ff9ecb15;
+    line-height: 1.9;
+}
+
+.letter h2 {
+    color: #ff9ecb;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    color: #e5ddeb;
+    margin-bottom: 15px;
+}
+
+.letter h3 {
+    color: #ff9ecb;
+    margin-top: 25px;
+}
+
+footer {
+    color: #aaa;
+    padding: 20px;
+}
+
+/* HATI */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 6s linear forwards;
+    pointer-events: none;
+}
+
+/* ANIMASI */
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes twinkle {
+    from { opacity: .2; }
+    to { opacity: 1; }
+}
+
+@keyframes sway {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+@keyframes bloom {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .intro h1 { font-size: 30px; }
+    .title { font-size: 26px; }
+    .garden { height: 380px; }
+    .flower { transform: scale(.8); transform-origin: bottom; }
+    .flower-container { gap: 0; }
+}
