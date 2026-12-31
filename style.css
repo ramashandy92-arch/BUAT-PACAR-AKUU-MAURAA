@@ -1,0 +1,383 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #35204d 0%, transparent 55%),
+        linear-gradient(135deg, #090919, #17102d, #301747);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* FIREWORKS CANVAS */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* FLOATING HEART CONTAINER */
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    position: relative;
+    z-index: 1;
+}
+
+/* WELCOME PAGE */
+
+.welcome {
+    text-align: center;
+    max-width: 550px;
+    animation: fadeIn 1.5s ease;
+}
+
+.stars {
+    color: #ffd6a5;
+    font-size: 35px;
+    margin-bottom: 25px;
+    animation: twinkle 2s infinite alternate;
+}
+
+.small-text {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #e6b8ff;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 10vw, 75px);
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+h1 span {
+    display: block;
+    color: #e8a7ff;
+    text-shadow: 0 0 30px #b45cff;
+}
+
+.heart-icon {
+    font-size: 60px;
+    color: #ff8fc7;
+    margin: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.subtitle {
+    color: #d6c9e5;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+/* BUTTON */
+
+button {
+    background: linear-gradient(45deg, #a64dff, #ed80c2);
+    border: none;
+    padding: 15px 30px;
+    color: white;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #b45cff66;
+    transition: .3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 35px #d68aff;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.date {
+    margin-top: 35px;
+    color: #9c8aa9;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* MESSAGE PAGE */
+
+.message {
+    display: none;
+    width: 100%;
+    max-width: 720px;
+    animation: fadeIn 1.5s ease;
+}
+
+.message-card {
+    background: rgba(255,255,255,.065);
+    border: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 45px 35px;
+    border-radius: 25px;
+    box-shadow: 0 0 50px #b45cff22;
+}
+
+.top-heart {
+    text-align: center;
+    font-size: 48px;
+    color: #ff9bce;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.message h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    text-align: center;
+    color: #f5d4ff;
+}
+
+.line {
+    width: 65px;
+    height: 2px;
+    background: #e9a5ff;
+    margin: 22px auto 35px;
+    box-shadow: 0 0 12px #e9a5ff;
+}
+
+/* LONGTEXT */
+
+.longtext {
+    color: #e6ddec;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 2.1;
+    text-align: justify;
+}
+
+.longtext p {
+    margin-bottom: 25px;
+}
+
+.longtext p:first-child {
+    color: #ffc0e4;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* PROPOSAL */
+
+.proposal {
+    text-align: center;
+    margin-top: 45px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,.2);
+}
+
+.proposal-heart {
+    font-size: 48px;
+    color: #ff9bce;
+    margin-bottom: 15px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.proposal h2 {
+    font-family: 'Playfair Display', serif;
+    color: #f5c5ff;
+    font-size: clamp(25px, 6vw, 35px);
+    margin-bottom: 20px;
+}
+
+.question {
+    color: #eadbed;
+    line-height: 2;
+    font-size: 14px;
+    margin: 20px auto 30px;
+    max-width: 440px;
+}
+
+.proposal-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 13px;
+}
+
+.yes-btn {
+    background: linear-gradient(45deg, #e75caa, #a64dff);
+}
+
+.think-btn {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: none;
+}
+
+#answer {
+    margin-top: 25px;
+    color: #ffc5e9;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #a99ab7;
+    font-size: 11px;
+    margin-top: 25px;
+    padding-bottom: 20px;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    display: block;
+    bottom: -50px;
+    color: #ff8fc7;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    z-index: 2;
+
+    text-shadow:
+        0 0 8px #ff8fc7,
+        0 0 18px #ff5eb5;
+
+    will-change: transform, opacity;
+}
+
+/* ANIMATIONS */
+
+@keyframes floatUp {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate3d(0, -110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 20px 13px;
+    }
+
+    .message-card {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+
+    .message h2 {
+        font-size: 30px;
+    }
+
+    .longtext {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .longtext p:first-child {
+        font-size: 17px;
+    }
+
+    .proposal {
+        margin-top: 35px;
+        padding-top: 30px;
+    }
+
+    .proposal-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .proposal-buttons button {
+        width: 100%;
+        max-width: 260px;
+    }
+
+    .heart {
+        text-shadow:
+            0 0 6px #ff8fc7,
+            0 0 12px #ff5eb5;
+    }
+}
